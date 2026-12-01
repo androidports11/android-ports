@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANDROID PORTS — Mobile Game Ports & APK Showcase</title>
+  <!-- Google Fonts: Inter for UI, Barlow Condensed for bold uppercase headers, JetBrains Mono for versions -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            surface: '#121216',
+            surfaceHover: '#191920',
+            borderDark: '#23232D',
+            neon: '#FACC15',
+            neonBright: '#FEF08A',
+            neonDark: '#EAB308',
+            slateMuted: '#9494A3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            neon: 'none',
+            neonStrong: 'none',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar hiding for horizontal carousels while keeping smooth touch scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      background-color: #09090B;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+      background-image: radial-gradient(circle at 50% -10%, rgba(250, 204, 21, 0.05), transparent 45%);
+    }
+    .nav-active-pill {
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.14) 0%, rgba(250, 204, 21, 0.05) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #FACC15 !important;
+    }
+    .hero-diagonal-grid {
+      background-image: linear-gradient(135deg, rgba(250, 204, 21, 0.07) 25%, transparent 25%),
+                        linear-gradient(225deg, rgba(250, 204, 21, 0.07) 25%, transparent 25%);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white font-sans antialiased min-h-screen flex flex-col selection:bg-neon selection:text-black">
+
+  <!-- TOP FLOATING GLASSMORPHIC NAVIGATION BAR (Zero public Admin links) -->
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-borderDark/80">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo (Yellow Android Robot + Controller SVG + ANDROID PORTS text) -->
+      <a href="#/" onclick="navigateTo('#/')" class="flex items-center gap-2.5 group focus:outline-none flex-shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-surface border border-borderDark flex items-center justify-center group-hover:border-neon/70 transition-all shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.5 9.5L10 6.2" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/>
+            <path d="M23.5 9.5L26 6.2" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9.5 16.5C9.5 11.8056 13.3056 8 18 8C22.6944 8 26.5 11.8056 26.5 16.5H9.5Z" fill="#FACC15"/>
+            <circle cx="14.5" cy="13" r="1.2" fill="#09090B"/>
+            <circle cx="21.5" cy="13" r="1.2" fill="#09090B"/>
+            <rect x="7" y="17.5" width="22" height="11" rx="5.5" fill="#121216" stroke="#FACC15" stroke-width="1.6"/>
+            <path d="M12.5 21V25M10.5 23H14.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="22.5" cy="21.8" r="1.1" fill="#FEF08A"/>
+            <circle cx="24.5" cy="23.8" r="1.1" fill="#FACC15"/>
+          </svg>
+        </div>
+        <div class="font-display font-extrabold text-xl sm:text-2xl tracking-wide leading-none flex items-center gap-1.5">
+          <span class="text-white">ANDROID</span>
+          <span class="text-neon">PORTS</span>
+        </div>
+      </a>
+
+      <!-- Centered Pill Navigation Switcher -->
+      <nav class="flex items-center gap-1 sm:gap-1.5 bg-surface/90 p-1 rounded-2xl border border-borderDark">
+        <a href="#/" id="nav-home" onclick="navigateTo('#/')" class="nav-active-pill px-3 sm:px-4 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white transition-all">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+          </svg>
+          <span>Explore</span>
+        </a>
+
+        <a href="#/category/all" id="nav-all" onclick="navigateTo('#/category/all')" class="px-3 sm:px-4 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slateMuted hover:text-white transition-all">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+          <span>All Ports</span>
+        </a>
+
+        <a href="#/community" id="nav-community" onclick="navigateTo('#/community')" class="px-3 sm:px-4 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slateMuted hover:text-white transition-all">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 6a4 4 0 00-4 4v5a3 3 0 003 3h1.382a2 2 0 001.789-1.106l.724-1.447A1 1 0 019.789 15h4.422a1 1 0 01.894.553l.724 1.447A2 2 0 0017.618 18H19a3 3 0 003-3v-5a4 4 0 00-4-4H6zm2 3.5a.75.75 0 01.75.75v1h1a.75.75 0 010 1.5h-1v1a.75.75 0 01-1.5 0v-1h-1a.75.75 0 010-1.5h1v-1A.75.75 0 018 9.5zm8.25.75a1 1 0 110 2 1 1 0 010-2zm1.75 1.75a1 1 0 110 2 1 1 0 010-2z"/>
+          </svg>
+          <span>Community</span>
+        </a>
+      </nav>
+
+      <!-- Quick Search Trigger on Right -->
+      <button onclick="focusQuickSearch()" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface border border-borderDark hover:border-neon/60 text-slateMuted hover:text-white text-xs transition-all cursor-pointer" title="Search Games (Press /)">
+        <svg class="w-4 h-4 text-neon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+        </svg>
+        <span class="hidden md:inline">Search...</span>
+        <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-obsidian border border-borderDark rounded text-slateMuted">/</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC CONTAINER -->
+  <main id="app-root" class="flex-1 max-w-6xl w-full mx-auto px-4 pb-16">
+    <!-- Rendered dynamically by JS router -->
+  </main>
+
+  <!-- PUBLIC FOOTER (No Admin link exposed) -->
+  <footer class="border-t border-borderDark bg-surface/50 py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-bold text-base tracking-wide text-white">ANDROID <span class="text-neon">PORTS</span></span>
+        <span>•</span>
+        <span>Curated Mobile Game Ports & APK Hub</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#/" onclick="navigateTo('#/')" class="hover:text-neon transition-colors">Explore</a>
+        <a href="#/category/all" onclick="navigateTo('#/category/all')" class="hover:text-neon transition-colors">All Ports</a>
+        <a href="#/community" onclick="navigateTo('#/community')" class="hover:text-neon transition-colors">Request a Port</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DOWNLOAD / NOTIFICATION MODAL (Replaces alert() cleanly) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderDark rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div id="modal-icon" class="w-10 h-10 rounded-xl bg-neon/15 border border-neon/30 flex items-center justify-center text-neon">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="modal-title" class="font-display font-bold text-xl tracking-wide text-white uppercase">Preparing APK</h3>
+            <p id="modal-subtitle" class="text-xs text-slateMuted font-mono">v1.0 • Verified Package</p>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="text-slateMuted hover:text-white p-1.5 rounded-lg hover:bg-white/5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="text-sm text-gray-300 space-y-3 mb-5"></div>
+      <div id="modal-actions" class="flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-surface border border-neon/60 text-white px-4 py-3 rounded-xl text-xs sm:text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT GAME CATALOG & PROCEDURAL HIGH-RES COVER ART GENERATOR
+    // =========================================================================
+    // Generates crisp, atmospheric custom cover artwork via SVG Data URIs so
+    // cards never break even offline, while also supporting custom image URLs!
+    function createCustomCoverSVG(title, subtitle, theme) {
+      const themes = {
+        cod_aw: { bg1: '#18181B', bg2: '#3F3F46', accent: '#FACC15', badge: 'ADVANCED WARFARE', tag: 'CALL OF DUTY' },
+        cod_mw3: { bg1: '#121216', bg2: '#27272A', accent: '#FACC15', badge: 'MW3 MOBILE', tag: 'CALL OF DUTY' },
+        csgo: { bg1: '#09090B', bg2: '#27272A', accent: '#EAB308', badge: 'CS:GO SOURCE', tag: 'COUNTER-STRIKE' },
+        shovel: { bg1: '#271A0C', bg2: '#573612', accent: '#FACC15', badge: 'TREASURE TROVE', tag: 'SHOVEL KNIGHT' },
+        hollow: { bg1: '#09090B', bg2: '#1E1B4B', accent: '#FEF08A', badge: 'VOIDHEART', tag: 'HOLLOW KNIGHT' },
+        gta_sa: { bg1: '#18181B', bg2: '#365314', accent: '#FACC15', badge: 'DEFINITIVE PORT', tag: 'SAN ANDREAS' },
+        cuphead: { bg1: '#291509', bg2: '#713F12', accent: '#FACC15', badge: 'MOBILE EDITION', tag: 'CUPHEAD' },
+        rdr: { bg1: '#271209', bg2: '#7C2D12', accent: '#FACC15', badge: 'REDEMPTION', tag: 'OUTLAW PORT' },
+        default: { bg1: '#121216', bg2: '#27272A', accent: '#FACC15', badge: subtitle || 'ANDROID PORT', tag: title.toUpperCase() }
+      };
+      const t = themes[theme] || themes.default;
+      const safeTag = (t.tag || title).replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 22);
+      const safeBadge = (t.badge || subtitle || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 24);
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${t.bg1}"/>
+            <stop offset="100%" stop-color="${t.bg2}"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="${t.accent}" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="${t.bg1}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#g)"/>
+        <rect width="400" height="400" fill="url(#glow)"/>
+        <!-- Subtle tactical grid lines -->
+        <path d="M0 80H400M0 160H400M0 240H400M0 320H400M80 0V400M160 0V400M240 0V400M320 0V400" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+        <!-- Decorative emblem silhouette -->
+        <circle cx="200" cy="185" r="76" fill="none" stroke="${t.accent}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 6"/>
+        <polygon points="200,128 248,215 152,215" fill="${t.accent}" fill-opacity="0.16" stroke="${t.accent}" stroke-width="2.5"/>
+        <!-- Top & Bottom Dark Vignette -->
+        <rect x="0" y="255" width="400" height="145" fill="#000000" fill-opacity="0.55"/>
+        <!-- Main Title Typography -->
+        <text x="200" y="315" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="27" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">${safeTag}</text>
+        <rect x="65" y="330" width="270" height="28" rx="6" fill="${t.accent}" fill-opacity="0.2" stroke="${t.accent}" stroke-width="1.2"/>
+        <text x="200" y="349" font-family="Arial, sans-serif" font-weight="800" font-size="14" fill="${t.accent}" text-anchor="middle" letter-spacing="2">${safeBadge}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_GAMES = [
+      {
+        id: 'cod-advanced-warfare',
+        slug: 'call-of-duty-advanced-warfare',
+        title: 'Call of Duty: Advanced Warfare',
+        version: 'v0.1.10',
+        portType: 'Unofficial',
+        sections: ['newly_added', 'trending'],
+        coverUrl: createCustomCoverSVG('Call of Duty', 'ADVANCED WARFARE', 'cod_aw'),
+        size: '2.4 GB',
+        androidReq: 'Android 10+',
+        developer: 'Sledgehammer / Community Unity Port',
+        genre: 'FPS • Action • Sci-Fi',
+        apkUrl: 'https://example.com/downloads/cod-aw-mobile-v0.1.10.apk',
+        obbUrl: 'https://example.com/downloads/cod-aw-main-obb.zip',
+        description: 'Experience exo-skeleton powered tactical combat on Android. This fan-built Unity mobile port brings the iconic Atlas Corporation campaign missions, boost-jumping mechanics, and offline bot skirmishes with full touch & Bluetooth controller support.',
+        features: [
+          '60 FPS unlocked frame rate option for Snapdragon 7+ / 8 Gen series',
+          'Full customizable touch HUD + native Xbox/PS4/Backbone controller support',
+          'Offline Bot Multiplayer & Exo-Survival wave mode included',
+          'Scalable shadow, texture, and anti-aliasing presets'
+        ],
+        changelog: 'v0.1.10 — Fixed shader compilation stutter on Mali GPUs, added gyroscope aim sensitivity slider.'
+      },
+      {
+        id: 'cod-mw3',
+        slug: 'call-of-duty-modern-warfare-3',
+        title: 'Call of Duty: Modern Warfare 3',
+        version: 'v0.1.15',
+        portType: 'Unofficial',
+        sections: ['newly_added'],
+        coverUrl: createCustomCoverSVG('Call of Duty', 'MW3 MOBILE PORT', 'cod_mw3'),
+        size: '1.9 GB',
+        androidReq: 'Android 9+',
+        developer: 'IW Engine Mobile Project',
+        genre: 'FPS • Military Shooter',
+        apkUrl: 'https://example.com/downloads/cod-mw3-v0.1.15.apk',
+        obbUrl: '',
+        description: 'Classic Modern Warfare 3 Survival Mode and classic maps rebuilt for Android devices. Battle waves of Juggernauts and enemy squads solo offline with crisp 60fps performance.',
+        features: [
+          'Classic Dome, Terminal, and Resistance survival maps',
+          'All-in-one APK installer (no separate OBB extraction required)',
+          'Low-end device mode (runs smoothly on 4GB RAM phones)',
+          'Classic MW3 killstreaks and weapon armory'
+        ],
+        changelog: 'v0.1.15 — Added Terminal map, improved weapon reload animations and touch ADS toggle.'
+      },
+      {
+        id: 'cod-black-ops-zombies',
+        slug: 'call-of-duty-bo-zombies-remaster',
+        title: 'Call of Duty: BO Zombies Remaster',
+        version: 'v0.1.12',
+        portType: 'Unofficial',
+        sections: ['newly_added'],
+        coverUrl: createCustomCoverSVG('Black Ops', 'ZOMBIES REMASTER', 'default'),
+        size: '1.3 GB',
+        androidReq: 'Android 8.0+',
+        developer: 'Treyarch Fan Preservation',
+        genre: 'FPS • Survival • Zombies',
+        apkUrl: 'https://example.com/downloads/bo-zombies-v0.1.12.apk',
+        obbUrl: '',
+        description: 'Updated 64-bit Android 14/15 compatible build of the classic Black Ops Zombies experience with HD textures and widescreen aspect ratio fixes.',
+        features: [
+          '64-bit ARMv8 support for modern Android 14 & 15 phones',
+          'Includes Kino der Toten, Ascension, and Call of the Dead',
+          'Local Wi-Fi hotspot multiplayer support'
+        ],
+        changelog: 'v0.1.12 — Fixed crash on Android 14 devices and updated widescreen HUD scaling.'
+      },
+      {
+        id: 'cs-go-mobile',
+        slug: 'counter-strike-global-offensive',
+        title: 'Counter-Strike: Global Offensive',
+        version: 'v1.0',
+        portType: 'Unofficial',
+        sections: ['featured', 'trending'],
+        coverUrl: createCustomCoverSVG('Counter-Strike', 'CS:GO SOURCE PORT', 'csgo'),
+        size: '2.1 GB',
+        androidReq: 'Android 9+',
+        developer: 'Source Engine Android Team',
+        genre: 'Tactical FPS • Competitive',
+        apkUrl: 'https://example.com/downloads/csgo-android-v1.0.apk',
+        obbUrl: 'https://example.com/downloads/csgo-valve-files.zip',
+        description: 'Powered by the native Source Engine port for Android, play authentic Counter-Strike: Global Offensive with real weapon spray patterns, Dust II, Mirage, Inferno, and community server browser.',
+        features: [
+          'True Source Engine physics, bhop movement, and recoil mechanics',
+          'Play offline with smart bots or join LAN / Community servers',
+          'Full console (`~`) command access for custom crosshairs & viewmodels',
+          'Supports 120Hz displays on flagship Android phones'
+        ],
+        changelog: 'v1.0 — Stable release with Mirage & Inferno lighting overhaul and skin inventory selector.'
+      },
+      {
+        id: 'shovel-knight',
+        slug: 'shovel-knight-treasure-trove',
+        title: 'Shovel Knight: Treasure Trove',
+        version: 'v1.0.1',
+        portType: 'Unofficial',
+        sections: ['featured'],
+        coverUrl: createCustomCoverSVG('Shovel Knight', 'TREASURE TROVE', 'shovel'),
+        size: '420 MB',
+        androidReq: 'Android 8.0+',
+        developer: 'Yacht Club / Touch Wrapper Port',
+        genre: 'Platformer • Retro • Action',
+        apkUrl: 'https://example.com/downloads/shovel-knight-tt-v1.0.1.apk',
+        obbUrl: '',
+        description: 'The complete Shovel Knight: Treasure Trove saga adapted for Android touchscreens and gamepads, including Shovel of Hope, Plague of Shadows, Specter of Torment, and King of Cards.',
+        features: [
+          'All 4 full campaigns + Showdown battle mode included',
+          'Zero-latency virtual buttons with haptic feedback',
+          'Pixel-perfect integer scaling for AMOLED displays'
+        ],
+        changelog: 'v1.0.1 — Added customizable button opacity and fixed cloud save slot backup.'
+      },
+      {
+        id: 'hollow-knight',
+        slug: 'hollow-knight-mobile',
+        title: 'Hollow Knight: Voidheart Edition',
+        version: 'v1.5.78',
+        portType: 'Unofficial',
+        sections: ['featured', 'trending'],
+        coverUrl: createCustomCoverSVG('Hollow Knight', 'VOIDHEART EDITION', 'hollow'),
+        size: '1.1 GB',
+        androidReq: 'Android 9+',
+        developer: 'DanCooper / Community Port',
+        genre: 'Metroidvania • Action • Indie',
+        apkUrl: 'https://example.com/downloads/hollow-knight-v1.5.78.apk',
+        obbUrl: '',
+        description: 'Descend into the interconnected kingdom of Hallownest in this celebrated community port of Hollow Knight. Includes all 4 major DLC expansions out of the box.',
+        features: [
+          'Includes Hidden Dreams, The Grimm Troupe, Lifeblood & Godmaster',
+          'Smooth 60 FPS lock with optional 120 FPS config',
+          'Responsive touchscreen controls + full Bluetooth gamepad support'
+        ],
+        changelog: 'v1.5.78 — Improved particle performance in Deepnest and City of Tears.'
+      },
+      {
+        id: 'cuphead-mobile',
+        slug: 'cuphead-delicious-last-course',
+        title: 'Cuphead + The Delicious Last Course',
+        version: 'v1.3.4',
+        portType: 'Unofficial',
+        sections: ['trending'],
+        coverUrl: createCustomCoverSVG('Cuphead', 'THE DELICIOUS LAST COURSE', 'cuphead'),
+        size: '1.6 GB',
+        androidReq: 'Android 9+',
+        developer: 'Studio MDHR / Fan Unity Port',
+        genre: 'Run & Gun • Boss Rush',
+        apkUrl: 'https://example.com/downloads/cuphead-dlc-v1.3.4.apk',
+        obbUrl: '',
+        description: 'Classic 1930s hand-drawn cartoon run-and-gun action brought to Android, complete with Ms. Chalice and the full Delicious Last Course island.',
+        features: [
+          'Full base game + The Delicious Last Course DLC',
+          'Auto-fire toggle option for comfortable mobile play',
+          '60 FPS hand-drawn animations with zero frame drops'
+        ],
+        changelog: 'v1.3.4 — Added button layout presets for 2-finger and 4-finger claw players.'
+      }
+    ];
+
+    const DEFAULT_REQUESTS = [
+      { id: 1, title: 'Grand Theft Auto IV (PC/Console Port)', platform: 'PC / Xbox 360', votes: 342, voted: false, status: 'In Research' },
+      { id: 2, title: 'Blur (2010 Arcade Racing)', platform: 'PC', votes: 289, voted: false, status: 'High Demand' },
+      { id: 3, title: 'Left 4 Dead 2 (Source Engine)', platform: 'PC', votes: 215, voted: false, status: 'Testing Build' },
+      { id: 4, title: 'Need for Speed: Most Wanted (2005)', platform: 'PC / PS2', votes: 194, voted: false, status: 'Open' }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (LocalStorage Persistence for Owner Edits)
+    // =========================================================================
+    const STORAGE_KEY_GAMES = 'android_ports_catalog_v1';
+    const STORAGE_KEY_REQUESTS = 'android_ports_requests_v1';
+    const STORAGE_KEY_ADMIN = 'android_ports_admin_unlocked';
+    const STORAGE_KEY_CUSTOM_PIN = 'android_ports_custom_pin';
+    const STORAGE_KEY_ADS = 'android_ports_ads_v1';
+
+    const DEFAULT_AD_CONFIG = {
+      enabled: false,
+      homeBannerCode: '',
+      gamePageCode: '',
+      downloadModalCode: '',
+      globalHeadScript: ''
+    };
+
+    function loadAdConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ADS);
+        if (saved) return { ...DEFAULT_AD_CONFIG, ...JSON.parse(saved) };
+      } catch (e) {}
+      return { ...DEFAULT_AD_CONFIG };
+    }
+
+    function saveAdConfig(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEY_ADS, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    let adConfig = loadAdConfig();
+    let adminTab = 'games';
+
+    function injectGlobalAdScript() {
+      if (!adConfig.enabled || !adConfig.globalHeadScript || document.getElementById('ap-global-ad-script')) return;
+      const wrapper = document.createElement('div');
+      wrapper.id = 'ap-global-ad-script';
+      wrapper.innerHTML = adConfig.globalHeadScript;
+      Array.from(wrapper.querySelectorAll('script')).forEach(oldScript => {
+        const newScript = document.createElement('script');
+        Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+        newScript.textContent = oldScript.textContent;
+        document.body.appendChild(newScript);
+      });
+    }
+
+    function renderAdSlot(slotKey, label = 'Advertisement') {
+      if (!adConfig.enabled) return '';
+      const rawCode = (adConfig[slotKey] || '').trim();
+      if (!rawCode) return '';
+      const slotId = `ad-slot-${slotKey}-${Math.random().toString(36).slice(2, 7)}`;
+      setTimeout(() => {
+        const container = document.getElementById(slotId);
+        if (!container) return;
+        container.innerHTML = rawCode;
+        Array.from(container.querySelectorAll('script')).forEach(oldScript => {
+          const newScript = document.createElement('script');
+          Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+          newScript.textContent = oldScript.textContent;
+          oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+      }, 30);
+
+      return `
+        <div class="my-4 bg-surface/80 border border-borderDark rounded-2xl p-3 text-center overflow-hidden">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-slateMuted mb-1.5">${label}</div>
+          <div id="${slotId}" class="flex items-center justify-center min-h-[60px] overflow-x-auto"></div>
+        </div>
+      `;
+    }
+
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEY_CUSTOM_PIN) || '1234';
+    }
+
+    function loadGames() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_GAMES);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.error('Failed to read games from storage:', e);
+      }
+      return [...DEFAULT_GAMES];
+    }
+
+    function saveGames(gamesList) {
+      try {
+        localStorage.setItem(STORAGE_KEY_GAMES, JSON.stringify(gamesList));
+      } catch (e) {
+        console.error('Failed to save games:', e);
+      }
+    }
+
+    function loadRequests() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_REQUESTS);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [...DEFAULT_REQUESTS];
+    }
+
+    function saveRequests(reqs) {
+      try {
+        localStorage.setItem(STORAGE_KEY_REQUESTS, JSON.stringify(reqs));
+      } catch (e) {}
+    }
+
+    let games = loadGames();
+    let portRequests = loadRequests();
+    let searchQuery = '';
+    let selectedGenre = 'All';
+    let spotlightIndex = 0;
+    let editingGameId = null;
+
+    // =========================================================================
+    // 3. UI HELPERS (Toast, Modal, Navigation & Secret Shortcuts)
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function openModal({ title, subtitle, bodyHTML, actionsHTML }) {
+      const modal = document.getElementById('custom-modal');
+      if (!modal) return;
+      document.getElementById('modal-title').textContent = title || '';
+      document.getElementById('modal-subtitle').textContent = subtitle || '';
+      document.getElementById('modal-body').innerHTML = bodyHTML || '';
+      document.getElementById('modal-actions').innerHTML = actionsHTML || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function navigateTo(hashRoute) {
+      if (window.location.hash === hashRoute) {
+        renderRoute();
+      } else {
+        window.location.hash = hashRoute;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavHighlight(route) {
+      const navHome = document.getElementById('nav-home');
+      const navAll = document.getElementById('nav-all');
+      const navComm = document.getElementById('nav-community');
+
+      const inactiveClass = 'px-3 sm:px-4 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slateMuted hover:text-white transition-all';
+      const activeClass = 'nav-active-pill px-3 sm:px-4 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neon transition-all';
+
+      navHome.className = inactiveClass;
+      navAll.className = inactiveClass;
+      navComm.className = inactiveClass;
+
+      if (route === '#/community') {
+        navComm.className = activeClass;
+      } else if (route.startsWith('#/category/')) {
+        navAll.className = activeClass;
+      } else if (!route.startsWith('#/admin')) {
+        navHome.className = activeClass;
+      }
+    }
+
+    function focusQuickSearch() {
+      if (window.location.hash && window.location.hash !== '#/') {
+        navigateTo('#/');
+      }
+      setTimeout(() => {
+        const input = document.getElementById('search-input');
+        if (input) {
+          input.focus();
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    // Secret Keyboard Shortcuts: "/" to search, "Ctrl + Shift + A" to open hidden Admin Panel
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        navigateTo('#/admin');
+      } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        focusQuickSearch();
+      }
+    });
+
+    // =========================================================================
+    // 4. REUSABLE GAME CARD COMPONENT (Distinct Gaming Hub Card Style)
+    // =========================================================================
+    function renderGameCard(game, options = {}) {
+      const { isGrid = true, rank = null } = options;
+      const widthClass = isGrid ? 'w-full' : 'w-[215px] sm:w-[240px] flex-shrink-0';
+      const fallbackImg = createCustomCoverSVG(game.title, game.version, 'default');
+
+      return `
+        <article onclick="navigateTo('#/game/${game.slug}')" class="${widthClass} group cursor-pointer select-none bg-surface border border-borderDark hover:border-neon/60 rounded-2xl p-2.5 transition-all duration-200 hover:-translate-y-0.5 flex flex-col">
+          <!-- Cover Art Container with Top Badges -->
+          <div class="relative aspect-[16/11] w-full rounded-xl overflow-hidden bg-obsidian border border-borderDark/60">
+            <img
+              src="${game.coverUrl}"
+              alt="${game.title}"
+              onerror="this.onerror=null;this.src='${fallbackImg}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+
+            <!-- Rank Badge (for Trending Strip) or Port Type Badge -->
+            <div class="absolute top-2 left-2 flex items-center gap-1.5">
+              ${rank ? `
+                <span class="px-2 py-0.5 rounded-md bg-neon text-black font-display font-extrabold text-xs tracking-wide shadow">
+                  #${rank}
+                </span>
+              ` : ''}
+              <span class="px-2 py-0.5 rounded-md bg-obsidian/85 backdrop-blur-md border border-borderDark text-[10px] font-semibold text-gray-200">
+                ${game.portType || 'Unofficial'}
+              </span>
+            </div>
+
+            <!-- File Size Pill on Top Right -->
+            <div class="absolute top-2 right-2">
+              <span class="px-2 py-0.5 rounded-md bg-obsidian/85 backdrop-blur-md border border-borderDark font-mono text-[10px] text-neon">
+                ${game.size || '1.2 GB'}
+              </span>
+            </div>
+
+            <!-- Version & Quick CTA at Bottom of Image -->
+            <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold text-neon">${game.version}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-neon text-black px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                Get APK
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Metadata -->
+          <div class="pt-3 px-1 pb-1 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-white font-semibold text-sm sm:text-[15px] leading-snug line-clamp-1 group-hover:text-neon transition-colors" title="${game.title}">
+                ${game.title}
+              </h3>
+              <p class="text-[11px] text-slateMuted mt-1 truncate">
+                ${game.genre || 'Action • Mobile Port'}
+              </p>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-borderDark/70 flex items-center justify-between text-[11px] text-slateMuted">
+              <span>${game.androidReq || 'Android 9+'}</span>
+              <span class="text-neon font-medium group-hover:translate-x-0.5 transition-transform">Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 5. HOME VIEW (Distinct Spotlight Hero + Genre Filter + Trending + Grid)
+    // =========================================================================
+    function renderHomeView() {
+      const root = document.getElementById('app-root');
+      const featuredPool = games.filter(g => g.sections && g.sections.includes('featured'));
+      const spotlightGames = featuredPool.length > 0 ? featuredPool : games.slice(0, 3);
+      if (spotlightIndex >= spotlightGames.length) spotlightIndex = 0;
+      const heroGame = spotlightGames[spotlightIndex] || games[0];
+
+      const genres = ['All', 'FPS', 'Action', 'Adventure', 'Platformer', 'Indie'];
+
+      root.innerHTML = `
+        <!-- SPOTLIGHT HERO BANNER -->
+        ${heroGame ? `
+          <section class="pt-5 pb-6">
+            <div class="relative rounded-3xl overflow-hidden bg-surface border border-borderDark shadow-2xl">
+              <!-- Ambient Yellow Glow & Diagonal Accent -->
+              <div class="absolute inset-0 hero-diagonal-grid opacity-50 pointer-events-none"></div>
+              <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-neon/15 blur-3xl pointer-events-none"></div>
+
+              <div class="relative grid grid-cols-1 md:grid-cols-12 gap-6 p-5 sm:p-8 items-center">
+                <!-- Left Text & CTA -->
+                <div class="md:col-span-7 space-y-4 order-2 md:order-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neon text-black font-display font-extrabold text-xs uppercase tracking-wider">
+                      &#9733; Spotlight Port
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-borderDark font-mono text-xs text-neon">
+                      ${heroGame.version}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-borderDark font-mono text-xs text-gray-300">
+                      ${heroGame.size}
+                    </span>
+                  </div>
+
+                  <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-wide text-white leading-tight">
+                    ${heroGame.title}
+                  </h1>
+
+                  <p class="text-xs sm:text-sm text-gray-300 line-clamp-2 max-w-xl leading-relaxed">
+                    ${heroGame.description}
+                  </p>
+
+                  <div class="pt-1 flex flex-wrap items-center gap-3">
+                    <button onclick="navigateTo('#/game/${heroGame.slug}')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-neon hover:bg-neonBright text-black font-bold text-sm border border-neon transition-all cursor-pointer">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                      </svg>
+                      <span>Download & Details</span>
+                    </button>
+
+                    <!-- Spotlight Switcher Dots -->
+                    ${spotlightGames.length > 1 ? `
+                      <div class="flex items-center gap-1.5 ml-auto sm:ml-2">
+                        ${spotlightGames.map((sg, idx) => `
+                          <button onclick="setSpotlight(${idx})" aria-label="Spotlight ${idx + 1}" class="h-2.5 rounded-full transition-all cursor-pointer ${idx === spotlightIndex ? 'w-7 bg-neon' : 'w-2.5 bg-borderDark hover:bg-slateMuted'}"></button>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+
+                <!-- Right Widescreen Artwork Preview -->
+                <div class="md:col-span-5 order-1 md:order-2">
+                  <div onclick="navigateTo('#/game/${heroGame.slug}')" class="relative aspect-[16/10] rounded-2xl overflow-hidden border border-borderDark hover:border-neon/60 transition-all cursor-pointer group">
+                    <img src="${heroGame.coverUrl}" alt="${heroGame.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-obsidian/60 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-md border border-borderDark text-[11px] font-mono text-neon">
+                      ${heroGame.androidReq}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- SEARCH & GENRE FILTER BAR -->
+        <section class="pb-6 space-y-4">
+          <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <!-- Genre Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${genres.map(genre => `
+                <button
+                  onclick="selectGenre('${genre}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${selectedGenre === genre ? 'bg-neon text-black border border-neon' : 'bg-surface border border-borderDark text-slateMuted hover:text-white hover:border-neon/50'}"
+                >
+                  ${genre}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Inline Filter Search Input -->
+            <div class="relative md:w-72">
+              <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-slateMuted">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                </svg>
+              </div>
+              <input
+                id="search-input"
+                type="text"
+                value="${searchQuery}"
+                oninput="handleSearch(this.value)"
+                placeholder="Filter ports by name..."
+                class="w-full bg-surface border border-borderDark focus:border-neon/60 rounded-xl pl-10 pr-8 py-2 text-xs sm:text-sm text-white placeholder-slateMuted outline-none transition-all"
+              />
+              ${searchQuery ? `
+                <button onclick="handleSearch('')" class="absolute inset-y-0 right-2.5 flex items-center text-slateMuted hover:text-white">
+                  &times;
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </section>
+
+        <!-- DYNAMIC CATALOG CONTAINER -->
+        <div id="home-sections-container">
+          ${renderAdSlot('homeBannerCode', 'Sponsored')}
+          ${renderHomeSectionsHTML()}
+        </div>
+      `;
+    }
+
+    function setSpotlight(idx) {
+      spotlightIndex = idx;
+      renderHomeView();
+    }
+
+    function selectGenre(genre) {
+      selectedGenre = genre;
+      renderHomeView();
+    }
+
+    function renderHomeSectionsHTML() {
+      const q = searchQuery.trim().toLowerCase();
+      const isFiltering = q.length >= 2 || selectedGenre !== 'All';
+
+      if (isFiltering) {
+        const matches = games.filter(g => {
+          const matchesQuery = q.length < 2 || g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q) || g.version.toLowerCase().includes(q);
+          const matchesGenre = selectedGenre === 'All' || (g.genre && g.genre.toLowerCase().includes(selectedGenre.toLowerCase()));
+          return matchesQuery && matchesGenre;
+        });
+
+        return `
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display font-bold text-xl sm:text-2xl tracking-wider uppercase text-white">
+                FILTERED PORTS <span class="text-neon ml-1">(${matches.length})</span>
+              </h2>
+              <button onclick="searchQuery=''; selectedGenre='All'; renderHomeView();" class="text-xs text-neon hover:underline">Reset filters</button>
+            </div>
+            ${matches.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                ${matches.map(g => renderGameCard(g, { isGrid: true })).join('')}
+              </div>
+            ` : `
+              <div class="bg-surface border border-borderDark rounded-2xl p-8 text-center">
+                <p class="text-slateMuted text-sm mb-3">No ports matched your current filter.</p>
+                <button onclick="navigateTo('#/community')" class="px-4 py-2 rounded-xl bg-neon/15 border border-neon/40 text-neon text-xs font-semibold hover:bg-neon hover:text-black transition-all">
+                  Request This Port in Community
+                </button>
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      const trendingGames = games.filter(g => g.sections && g.sections.includes('trending'));
+      const latestGames = games;
+
+      return `
+        <div class="space-y-10">
+          <!-- SECTION 1: TOP TRENDING PORTS (Ranked Horizontal Strip) -->
+          <section>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-6 rounded-full bg-neon"></span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl tracking-wider uppercase text-white">TRENDING THIS WEEK</h2>
+              </div>
+              <button onclick="navigateTo('#/category/trending')" class="text-xs font-mono text-slateMuted hover:text-neon transition-colors">
+                View all &rarr;
+              </button>
+            </div>
+            <div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+              ${trendingGames.map((g, index) => renderGameCard(g, { isGrid: false, rank: index + 1 })).join('')}
+            </div>
+          </section>
+
+          <!-- SECTION 2: LATEST APK RELEASES (Clean Structured Responsive Grid) -->
+          <section>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-6 rounded-full bg-neon"></span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl tracking-wider uppercase text-white">LATEST APK RELEASES</h2>
+              </div>
+              <button onclick="navigateTo('#/category/all')" class="text-xs font-mono text-slateMuted hover:text-neon transition-colors">
+                Full archive (${games.length}) &rarr;
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+              ${latestGames.map(g => renderGameCard(g, { isGrid: true })).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      const container = document.getElementById('home-sections-container');
+      if (container) {
+        container.innerHTML = renderHomeSectionsHTML();
+      }
+    }
+
+    // =========================================================================
+    // 6. CATEGORY EXPANDED VIEW
+    // =========================================================================
+    function renderCategoryView(catKey) {
+      const root = document.getElementById('app-root');
+      const titles = {
+        newly_added: 'NEWLY ADDED PORTS',
+        featured: 'FEATURED PORTS',
+        trending: 'TRENDING THIS WEEK',
+        all: 'ALL ANDROID PORTS'
+      };
+      const filtered = catKey === 'all'
+        ? games
+        : games.filter(g => g.sections && g.sections.includes(catKey));
+
+      root.innerHTML = `
+        <div class="pt-6">
+          <button onclick="navigateTo('#/')" class="inline-flex items-center gap-2 text-xs font-mono text-slateMuted hover:text-neon mb-5 transition-colors">
+            <span>&larr;</span>
+            <span>Back to Explore</span>
+          </button>
+
+          <div class="flex items-center justify-between mb-6">
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider uppercase text-white">
+              ${titles[catKey] || 'GAME CATALOG'} <span class="text-neon text-lg ml-1">(${filtered.length})</span>
+            </h1>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            ${filtered.map(g => renderGameCard(g, { isGrid: true })).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. DEDICATED SEPARATE GAME DETAIL PAGE (#/game/:slug)
+    // =========================================================================
+    function renderGameDetailView(slug) {
+      const root = document.getElementById('app-root');
+      const game = games.find(g => g.slug === slug);
+
+      if (!game) {
+        root.innerHTML = `
+          <div class="py-16 text-center">
+            <h2 class="font-display font-bold text-2xl text-white uppercase mb-2">Game Port Not Found</h2>
+            <p class="text-sm text-slateMuted mb-6">The game link may have been moved or removed.</p>
+            <button onclick="navigateTo('#/')" class="px-5 py-2.5 rounded-xl bg-neon text-black font-semibold text-sm">Return Home</button>
+          </div>
+        `;
+        return;
+      }
+
+      const fallbackImg = createCustomCoverSVG(game.title, game.version, 'default');
+      const shareUrl = window.location.href;
+
+      root.innerHTML = `
+        <div class="pt-5">
+          <!-- Top Navigation Breadcrumb & Share -->
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <button onclick="navigateTo('#/')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface border border-borderDark text-xs font-medium text-slateMuted hover:text-white hover:border-neon/40 transition-all">
+              <span>&larr;</span>
+              <span>Back to Home</span>
+            </button>
+
+            <button onclick="copyGameLink('${game.slug}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-borderDark text-xs font-medium text-slateMuted hover:text-neon transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+              </svg>
+              <span>Share Page</span>
+            </button>
+          </div>
+
+          <!-- HERO GAME HEADER CARD -->
+          <div class="bg-surface border border-borderDark rounded-3xl p-5 sm:p-8 shadow-xl">
+            <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
+              <!-- Cover Art -->
+              <div class="w-40 sm:w-52 md:w-60 aspect-square rounded-2xl overflow-hidden border border-borderDark shadow-lg flex-shrink-0 mx-auto md:mx-0">
+                <img
+                  src="${game.coverUrl}"
+                  alt="${game.title}"
+                  onerror="this.onerror=null;this.src='${fallbackImg}';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Title, Badges & Action Buttons -->
+              <div class="flex-1 w-full text-center md:text-left">
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-borderDark font-mono text-xs text-neon font-semibold">
+                    ${game.version}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-obsidian border border-borderDark text-xs text-gray-300">
+                    <svg class="w-3 h-3 text-neon" viewBox="0 0 16 16" fill="currentColor">
+                      <path fill-rule="evenodd" d="M11.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122V6A2.5 2.5 0 0110 8.5H6a1 1 0 00-1 1v1.128a2.251 2.251 0 11-1.5 0V5.372a2.25 2.25 0 111.5 0v1.836A2.492 2.492 0 016 7h4a1 1 0 001-1v-.628A2.25 2.25 0 019.5 3.25zM4.25 12a.75.75 0 100 1.5.75.75 0 000-1.5zM3.5 3.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0z"/>
+                    </svg>
+                    ${game.portType || 'Unofficial'}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-borderDark text-xs text-slateMuted">
+                    ${game.genre || 'Action'}
+                  </span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-wide text-white mb-2">
+                  ${game.title}
+                </h1>
+                <p class="text-xs sm:text-sm text-slateMuted mb-5">
+                  Ported by <span class="text-gray-200 font-medium">${game.developer || 'Community Port Team'}</span>
+                </p>
+
+                <!-- Specs Pill Grid -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-6 text-left">
+                  <div class="bg-obsidian/90 border border-borderDark rounded-xl p-3">
+                    <div class="text-[11px] text-slateMuted uppercase font-semibold">File Size</div>
+                    <div class="font-mono text-sm sm:text-base font-bold text-white mt-0.5">${game.size || '1.2 GB'}</div>
+                  </div>
+                  <div class="bg-obsidian/90 border border-borderDark rounded-xl p-3">
+                    <div class="text-[11px] text-slateMuted uppercase font-semibold">Android OS</div>
+                    <div class="font-mono text-sm sm:text-base font-bold text-neon mt-0.5">${game.androidReq || 'Android 9+'}</div>
+                  </div>
+                  <div class="bg-obsidian/90 border border-borderDark rounded-xl p-3">
+                    <div class="text-[11px] text-slateMuted uppercase font-semibold">Package</div>
+                    <div class="font-mono text-sm sm:text-base font-bold text-white mt-0.5">${game.obbUrl ? 'APK + OBB' : 'Single APK'}</div>
+                  </div>
+                </div>
+
+                <!-- Download Buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button onclick="triggerDownload('${game.id}', 'apk')" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-neon hover:bg-neonBright text-[#09090B] font-bold text-sm sm:text-base border border-neon transition-all cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>Download APK (${game.version})</span>
+                  </button>
+
+                  ${game.obbUrl ? `
+                    <button onclick="triggerDownload('${game.id}', 'obb')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-obsidian hover:bg-surfaceHover border border-borderDark hover:border-neon/60 text-neon font-semibold text-sm transition-all cursor-pointer">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                      </svg>
+                      <span>Download OBB / Data</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DETAILS, FEATURES & INSTALLATION GUIDE -->
+          ${renderAdSlot('gamePageCode', 'Sponsored')}
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+            <!-- Left 2 Cols: Overview & Features -->
+            <div class="lg:col-span-2 space-y-6">
+              <div class="bg-surface border border-borderDark rounded-2xl p-5 sm:p-6">
+                <h2 class="font-display font-bold text-xl uppercase tracking-wider text-white mb-3">About This Port</h2>
+                <p class="text-sm text-gray-300 leading-relaxed">
+                  ${game.description}
+                </p>
+
+                ${game.features && game.features.length > 0 ? `
+                  <h3 class="font-display font-bold text-lg uppercase tracking-wider text-white mt-6 mb-3">Port Features & Optimizations</h3>
+                  <ul class="space-y-2">
+                    ${game.features.map(f => `
+                      <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                        <span class="text-neon font-bold mt-0.5">&#10003;</span>
+                        <span>${f}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                ` : ''}
+              </div>
+
+              <!-- Changelog -->
+              <div class="bg-surface border border-borderDark rounded-2xl p-5 sm:p-6">
+                <h2 class="font-display font-bold text-xl uppercase tracking-wider text-white mb-2">Latest Changelog</h2>
+                <p class="font-mono text-xs sm:text-sm text-neon bg-obsidian border border-borderDark rounded-xl p-3.5">
+                  ${game.changelog || `${game.version} — Initial release build tested on Android devices.`}
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Col: Installation Instructions -->
+            <div class="space-y-6">
+              <div class="bg-surface border border-borderDark rounded-2xl p-5 sm:p-6">
+                <!-- Installation Instructions -->
+                <ol class="space-y-3.5 text-xs sm:text-sm text-gray-300">
+                  <li class="flex gap-3">
+                    <span class="w-6 h-6 rounded-full bg-neon/15 border border-neon/40 text-neon font-mono text-xs flex items-center justify-center flex-shrink-0 font-bold">1</span>
+                    <span>Download the <strong class="text-white">APK file</strong>${game.obbUrl ? ' and the <strong class="text-white">OBB Data ZIP</strong>' : ''} using the yellow button above.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="w-6 h-6 rounded-full bg-neon/15 border border-neon/40 text-neon font-mono text-xs flex items-center justify-center flex-shrink-0 font-bold">2</span>
+                    <span>Tap the downloaded <code class="text-neon">.apk</code> and enable <em>"Install from Unknown Sources"</em> if prompted.</span>
+                  </li>
+                  ${game.obbUrl ? `
+                    <li class="flex gap-3">
+                      <span class="w-6 h-6 rounded-full bg-neon/15 border border-neon/40 text-neon font-mono text-xs flex items-center justify-center flex-shrink-0 font-bold">3</span>
+                      <span>Extract the OBB folder using <strong>ZArchiver</strong> into <code class="text-neon">Android/obb/</code> on your internal storage.</span>
+                    </li>
+                  ` : ''}
+                  <li class="flex gap-3">
+                    <span class="w-6 h-6 rounded-full bg-neon/15 border border-neon/40 text-neon font-mono text-xs flex items-center justify-center flex-shrink-0 font-bold">${game.obbUrl ? '4' : '3'}</span>
+                    <span>Launch the game and configure graphics/controls in Settings.</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyGameLink(slug) {
+      const fullUrl = `${window.location.origin}${window.location.pathname}#/game/${slug}`;
+      const tempInput = document.createElement('input');
+      tempInput.value = fullUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Game page link copied to clipboard!');
+    }
+
+    function triggerDownload(gameId, fileType) {
+      const game = games.find(g => g.id === gameId);
+      if (!game) return;
+      const targetUrl = fileType === 'obb' ? game.obbUrl : game.apkUrl;
+      const label = fileType === 'obb' ? 'OBB Data Archive (.zip)' : 'Android Installer (.apk)';
+      const modalAdHTML = renderAdSlot('downloadModalCode', 'Sponsored');
+
+      openModal({
+        title: `Download ${game.title}`,
+        subtitle: `${label} • ${game.version} • ${game.size}`,
+        bodyHTML: `
+          <div class="bg-obsidian border border-borderDark rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="text-slateMuted">Package Type:</span>
+              <span class="text-white font-mono">${label}</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-slateMuted">Compatibility:</span>
+              <span class="text-neon font-mono">${game.androidReq} (ARM64)</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-slateMuted">Mirror Status:</span>
+              <span class="text-neon font-semibold">Online & Verified</span>
+            </div>
+          </div>
+          ${modalAdHTML}
+          <p class="text-xs text-slateMuted">
+            Click below to open the verified file host mirror in a new tab.
+          </p>
+        `,
+        actionsHTML: `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-medium text-slateMuted hover:text-white">Close</button>
+          <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" onclick="closeModal(); showToast('Download started!');" class="px-5 py-2 rounded-xl bg-neon text-[#09090B] font-bold text-xs hover:bg-neonBright transition-all">
+            Start Direct Download &rarr;
+          </a>
+        `
+      });
+    }
+
+    // =========================================================================
+    // 8. COMMUNITY VIEW (#/community)
+    // =========================================================================
+    function renderCommunityView() {
+      const root = document.getElementById('app-root');
+      root.innerHTML = `
+        <div class="pt-6 space-y-8">
+          <div class="bg-surface border border-borderDark rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-neon/15 border border-neon/30 text-neon text-xs font-semibold mb-2">
+                ANDROID PORTS COMMUNITY
+              </span>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-white">
+                Request & Upvote PC/Console Ports
+              </h1>
+              <p class="text-sm text-slateMuted mt-1 max-w-xl">
+                Vote on which classic PC or console title porters should tackle next, or join our Telegram & Discord channels for beta test APKs.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="showToast('Link your Telegram channel URL here!')" class="px-4 py-2.5 rounded-xl bg-[#229ED9]/15 border border-[#229ED9]/40 text-[#38bdf8] text-xs font-semibold hover:bg-[#229ED9]/25 transition-all">
+                Join Telegram
+              </button>
+              <button onclick="showToast('Link your Discord invite URL here!')" class="px-4 py-2.5 rounded-xl bg-[#5865F2]/15 border border-[#5865F2]/40 text-[#818cf8] text-xs font-semibold hover:bg-[#5865F2]/25 transition-all">
+                Join Discord
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit New Port Request Form -->
+          <form onsubmit="submitPortRequest(event)" class="bg-surface border border-borderDark rounded-2xl p-5 flex flex-col sm:flex-row gap-3">
+            <input
+              id="req-game-title"
+              type="text"
+              required
+              placeholder="Game name (e.g., Fallout New Vegas, Subnautica)..."
+              class="flex-1 bg-obsidian border border-borderDark focus:border-neon/60 rounded-xl px-4 py-3 text-sm text-white placeholder-slateMuted outline-none"
+            />
+            <input
+              id="req-game-platform"
+              type="text"
+              required
+              placeholder="Original Platform (PC / PS2 / Switch)"
+              class="sm:w-56 bg-obsidian border border-borderDark focus:border-neon/60 rounded-xl px-4 py-3 text-sm text-white placeholder-slateMuted outline-none"
+            />
+            <button type="submit" class="px-6 py-3 rounded-xl bg-neon hover:bg-neonBright text-[#09090B] font-bold text-sm shadow-neon transition-all cursor-pointer">
+              + Submit Request
+            </button>
+          </form>
+
+          <!-- Upvote Leaderboard -->
+          <div class="space-y-3">
+            <h2 class="font-display font-bold text-xl uppercase tracking-wider text-white">Top Requested Ports</h2>
+            ${portRequests.sort((a, b) => b.votes - a.votes).map(req => `
+              <div class="bg-surface border border-borderDark rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="font-semibold text-white text-sm sm:text-base">${req.title}</h3>
+                    <span class="px-2 py-0.5 rounded-md bg-obsidian border border-borderDark text-[11px] font-mono text-slateMuted">${req.platform}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-neon/10 text-neon text-[11px] font-medium">${req.status}</span>
+                  </div>
+                </div>
+                <button onclick="toggleVote(${req.id})" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border transition-all ${req.voted ? 'bg-neon text-[#09090B] border-neon font-bold' : 'bg-obsidian text-gray-300 border-borderDark hover:border-neon/50'}">
+                  <span>&#9650;</span>
+                  <span class="font-mono text-xs sm:text-sm">${req.votes}</span>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitPortRequest(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('req-game-title');
+      const platInput = document.getElementById('req-game-platform');
+      if (!titleInput.value.trim()) return;
+
+      portRequests.unshift({
+        id: Date.now(),
+        title: titleInput.value.trim(),
+        platform: platInput.value.trim() || 'PC',
+        votes: 1,
+        voted: true,
+        status: 'New Request'
+      });
+      saveRequests(portRequests);
+      renderCommunityView();
+      showToast('Your port request has been added!');
+    }
+
+    function toggleVote(id) {
+      const item = portRequests.find(r => r.id === id);
+      if (!item) return;
+      item.voted = !item.voted;
+      item.votes += item.voted ? 1 : -1;
+      saveRequests(portRequests);
+      renderCommunityView();
+    }
+
+    // =========================================================================
+    // 9. BUILT-IN ADMIN DASHBOARD (#/admin) — Add, Edit, Delete & Export
+    // =========================================================================
+    function renderAdminView() {
+      const root = document.getElementById('app-root');
+      const isUnlocked = sessionStorage.getItem(STORAGE_KEY_ADMIN) === 'true';
+
+      if (!isUnlocked) {
+        root.innerHTML = `
+          <div class="max-w-md mx-auto pt-14">
+            <div class="bg-surface border border-borderDark rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+              <div class="w-12 h-12 rounded-2xl bg-neon/15 border border-neon/30 text-neon flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </div>
+              <h1 class="font-display font-extrabold text-2xl uppercase tracking-wide text-white mb-1">Admin Dashboard</h1>
+              <p class="text-xs text-slateMuted mb-6">Enter owner PIN to add, edit, or export Android port listings.<br/><span class="text-neon font-mono">(Default Demo PIN: 1234)</span></p>
+              <form onsubmit="unlockAdmin(event)" class="space-y-3">
+                <input
+                  id="admin-pin-input"
+                  type="password"
+                  placeholder="Enter PIN (1234)"
+                  class="w-full text-center font-mono tracking-widest bg-obsidian border border-borderDark focus:border-neon rounded-xl px-4 py-3 text-white outline-none"
+                />
+                <button type="submit" class="w-full py-3 rounded-xl bg-neon hover:bg-neonBright text-[#09090B] font-bold text-sm shadow-neon transition-all">
+                  Unlock Dashboard
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const editingGame = editingGameId ? games.find(g => g.id === editingGameId) : null;
+
+      root.innerHTML = `
+        <div class="pt-6 space-y-8">
+          <!-- Admin Header & Tab Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-borderDark pb-5">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wider text-white">
+                ADMIN PORT MANAGER <span class="text-neon text-base ml-1">(${games.length} Games)</span>
+              </h1>
+              <p class="text-xs text-slateMuted mt-0.5">Manage APK listings, monetize with ad slots, or export your updated catalog code.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center bg-surface border border-borderDark p-1 rounded-xl">
+                <button onclick="switchAdminTab('games')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${adminTab === 'games' ? 'bg-neon text-black' : 'text-slateMuted hover:text-white'}">
+                  Games (${games.length})
+                </button>
+                <button onclick="switchAdminTab('ads')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${adminTab === 'ads' ? 'bg-neon text-black' : 'text-slateMuted hover:text-white'}">
+                  Ad Manager ${adConfig.enabled ? '• ON' : ''}
+                </button>
+              </div>
+              <button onclick="exportCatalogCode()" class="px-4 py-2 rounded-xl bg-neon/15 border border-neon/40 text-neon text-xs font-semibold hover:bg-neon hover:text-black transition-all">
+                Export Catalog JSON
+              </button>
+              <button onclick="resetCatalogDefaults()" class="px-3.5 py-2 rounded-xl bg-surface border border-borderDark text-slateMuted hover:text-red-400 text-xs transition-all">
+                Reset Defaults
+              </button>
+            </div>
+          </div>
+
+          ${adminTab === 'ads' ? renderAdminAdsTab() : `
+          <!-- ADD / EDIT GAME FORM -->
+          <div class="bg-surface border border-borderDark rounded-3xl p-5 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display font-bold text-xl uppercase tracking-wider text-white">
+                ${editingGame ? `Editing: ${editingGame.title}` : '+ Publish New Android Port'}
+              </h2>
+              ${editingGame ? `<button onclick="cancelEdit()" class="text-xs text-slateMuted hover:text-white">Cancel Edit</button>` : ''}
+            </div>
+
+            <form onsubmit="saveGameForm(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-slateMuted mb-1">Game Title *</label>
+                <input id="f-title" type="text" required value="${editingGame ? editingGame.title : ''}" placeholder="e.g., Red Dead Redemption" class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"/>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slateMuted mb-1">Version Tag *</label>
+                <input id="f-version" type="text" required value="${editingGame ? editingGame.version : 'v1.0.0'}" placeholder="e.g., v1.0.4" class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none"/>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slateMuted mb-1">Port Badge Type</label>
+                <select id="f-portType" class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                  <option value="Unofficial" ${editingGame && editingGame.portType === 'Unofficial' ? 'selected' : ''}>Unofficial</option>
+                  <option value="Fan Port" ${editingGame && editingGame.portType === 'Fan Port' ? 'selected' : ''}>Fan Port</option>
+                  <option value="Official" ${editingGame && editingGame.portType === 'Official' ? 'selected' : ''}>Official</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slateMuted mb-1">Genre / Tags</label>
+                <input id="f-genre" type="text" value="${editingGame ? editingGame.genre : 'Action • Adventure'}" placeholder="FPS • Action" class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"/>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slateMuted mb-1">File Size</label>
+                <input id="f-size" type="text" value="${editingGame ? editingGame.size : '1.5 GB'}" placeholder="1.8 GB" class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none"/>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slateMuted mb-1">Minimum Android Version</label>
+                <input id="f-androidReq" type="text" value="${editingGame ? editingGame.androidReq : 'Android 10+'}" placeholder="Android 10+" class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none"/>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-slateMuted mb-1">Cover Image URL (Leave blank to auto-generate sleek cover art)</label>
+                <input id="f-coverUrl" type="text" value="${editingGame && !editingGame.coverUrl.startsWith('data:') ? editingGame.coverUrl : ''}" placeholder="https://i.imgur.com/your-game-cover.jpg" class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"/>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slateMuted mb-1">APK Download Link (MediaFire / Drive / R2) *</label>
+                <input id="f-apkUrl" type="url" required value="${editingGame ? editingGame.apkUrl : 'https://mediafire.com/file/example.apk'}" placeholder="https://..." class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"/>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slateMuted mb-1">OBB / Data ZIP Link (Optional)</label>
+                <input id="f-obbUrl" type="text" value="${editingGame ? editingGame.obbUrl : ''}" placeholder="Leave empty if single APK" class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"/>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-slateMuted mb-2">Homepage Sections</label>
+                <div class="flex flex-wrap gap-4 text-xs text-gray-200">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="sec-newly" ${!editingGame || editingGame.sections.includes('newly_added') ? 'checked' : ''} class="accent-neon w-4 h-4"/>
+                    <span>Newly Added</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="sec-featured" ${editingGame && editingGame.sections.includes('featured') ? 'checked' : ''} class="accent-neon w-4 h-4"/>
+                    <span>Featured Games</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="sec-trending" ${editingGame && editingGame.sections.includes('trending') ? 'checked' : ''} class="accent-neon w-4 h-4"/>
+                    <span>Trending This Week</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-slateMuted mb-1">Game Description & Notes</label>
+                <textarea id="f-desc" rows="3" placeholder="Describe performance, controller support, and port details..." class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">${editingGame ? editingGame.description : ''}</textarea>
+              </div>
+
+              <div class="sm:col-span-2 flex justify-end gap-3 pt-2">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-neon hover:bg-neonBright text-[#09090B] font-bold text-sm shadow-neon transition-all cursor-pointer">
+                  ${editingGame ? 'Save Changes' : 'Publish Game Port'}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- EXISTING GAMES LIST -->
+          <div class="space-y-3">
+            <h2 class="font-display font-bold text-xl uppercase tracking-wider text-white">Published Games (${games.length})</h2>
+            <div class="divide-y divide-borderDark bg-surface border border-borderDark rounded-2xl overflow-hidden">
+              ${games.map(g => `
+                <div class="p-4 flex items-center justify-between gap-4 hover:bg-surfaceHover/60 transition-colors">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <img src="${g.coverUrl}" alt="${g.title}" class="w-12 h-12 rounded-xl object-cover border border-borderDark flex-shrink-0"/>
+                    <div class="min-w-0">
+                      <a href="#/game/${g.slug}" onclick="navigateTo('#/game/${g.slug}')" class="font-semibold text-sm text-white hover:text-neon truncate block">${g.title}</a>
+                      <div class="flex items-center gap-2 text-xs font-mono text-slateMuted mt-0.5">
+                        <span>${g.version}</span>
+                        <span>•</span>
+                        <span>${g.size}</span>
+                        <span>•</span>
+                        <span class="text-neon">${g.sections.join(', ')}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 flex-shrink-0">
+                    <button onclick="startEditGame('${g.id}')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-xs text-gray-200 hover:border-neon/50 hover:text-neon">Edit</button>
+                    <button onclick="deleteGame('${g.id}')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-borderDark text-xs text-red-400 hover:border-red-500/50">Delete</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          `}
+        </div>
+      `;
+    }
+
+    function switchAdminTab(tab) {
+      adminTab = tab;
+      renderAdminView();
+    }
+
+    function renderAdminAdsTab() {
+      return `
+        <div class="bg-surface border border-borderDark rounded-3xl p-5 sm:p-7 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-borderDark pb-4">
+            <div>
+              <h2 class="font-display font-bold text-xl uppercase tracking-wider text-white">Monetization & Ad Slot Manager</h2>
+              <p class="text-xs text-slateMuted mt-1">Paste banner or script codes from Adsterra, Monetag, or any ad network and toggle ads ON/OFF anytime.</p>
+            </div>
+            <label class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-obsidian border border-borderDark cursor-pointer">
+              <input id="ad-enabled-toggle" type="checkbox" ${adConfig.enabled ? 'checked' : ''} class="accent-neon w-4 h-4"/>
+              <span class="text-xs font-bold ${adConfig.enabled ? 'text-neon' : 'text-slateMuted'}">Enable Ads Site-Wide</span>
+            </label>
+          </div>
+
+          <form onsubmit="saveAdsForm(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs text-slateMuted mb-1">1. Home Page Banner Code (Appears below Spotlight & Filter Bar)</label>
+              <textarea id="ad-home-code" rows="3" placeholder="Paste <script> or <iframe> banner code here..." class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl p-3 font-mono text-xs text-white outline-none">${adConfig.homeBannerCode || ''}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slateMuted mb-1">2. Game Detail Page Banner Code (Appears above Installation Guide)</label>
+              <textarea id="ad-game-code" rows="3" placeholder="Paste <script> or <iframe> banner code here..." class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl p-3 font-mono text-xs text-white outline-none">${adConfig.gamePageCode || ''}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slateMuted mb-1">3. Download Modal Sponsored Box (High-converting slot inside Download Popup)</label>
+              <textarea id="ad-modal-code" rows="3" placeholder="Paste native banner or <script> code here..." class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl p-3 font-mono text-xs text-white outline-none">${adConfig.downloadModalCode || ''}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slateMuted mb-1">4. Global Social Bar / Popunder / Anti-Adblock Script (Optional)</label>
+              <textarea id="ad-global-code" rows="2" placeholder="Paste global &lt;script src='...'&gt;&lt;/script&gt; tag here..." class="w-full bg-obsidian border border-borderDark focus:border-neon rounded-xl p-3 font-mono text-xs text-white outline-none">${adConfig.globalHeadScript || ''}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button type="button" onclick="exportAdConfigCode()" class="px-4 py-2.5 rounded-xl bg-obsidian border border-borderDark hover:border-neon/60 text-xs font-semibold text-neon transition-all">
+                Export Ad Config JSON
+              </button>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-neon hover:bg-neonBright text-black font-bold text-sm transition-all cursor-pointer">
+                Save Ad Settings
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function saveAdsForm(e) {
+      e.preventDefault();
+      adConfig = {
+        enabled: document.getElementById('ad-enabled-toggle').checked,
+        homeBannerCode: document.getElementById('ad-home-code').value.trim(),
+        gamePageCode: document.getElementById('ad-game-code').value.trim(),
+        downloadModalCode: document.getElementById('ad-modal-code').value.trim(),
+        globalHeadScript: document.getElementById('ad-global-code').value.trim()
+      };
+      saveAdConfig(adConfig);
+      injectGlobalAdScript();
+      renderAdminView();
+      showToast(adConfig.enabled ? 'Ads saved & enabled!' : 'Ad settings saved (currently OFF)');
+    }
+
+    function exportAdConfigCode() {
+      const jsonStr = JSON.stringify(adConfig, null, 2);
+      openModal({
+        title: 'Export Ad Configuration JSON',
+        subtitle: 'Copy this object to replace DEFAULT_AD_CONFIG in index.html for permanent hosting',
+        bodyHTML: `
+          <textarea id="export-textarea" readonly rows="8" class="w-full bg-obsidian border border-borderDark rounded-xl p-3 font-mono text-xs text-neon outline-none">${jsonStr}</textarea>
+        `,
+        actionsHTML: `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-slateMuted hover:text-white">Close</button>
+          <button onclick="copyExportedJSON()" class="px-5 py-2 rounded-xl bg-neon text-[#09090B] font-bold text-xs hover:bg-neonBright transition-all">Copy Ad JSON</button>
+        `
+      });
+    }
+
+    function copyExportedJSON() {
+      const ta = document.getElementById('export-textarea');
+      if (!ta) return;
+      ta.select();
+      document.execCommand('copy');
+      closeModal();
+      showToast('JSON copied to clipboard!');
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-pin-input');
+      if (!input) return;
+      if (input.value.trim() === getAdminPin()) {
+        sessionStorage.setItem(STORAGE_KEY_ADMIN, 'true');
+        renderAdminView();
+        showToast('Admin Dashboard unlocked!');
+      } else {
+        showToast('Incorrect PIN. Default is 1234.');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function slugify(text) {
+      return text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '') || 'android-port-' + Date.now();
+    }
+
+    function saveGameForm(e) {
+      e.preventDefault();
+      const title = document.getElementById('f-title').value.trim();
+      const version = document.getElementById('f-version').value.trim() || 'v1.0.0';
+      const portType = document.getElementById('f-portType').value;
+      const genre = document.getElementById('f-genre').value.trim() || 'Action • Port';
+      const size = document.getElementById('f-size').value.trim() || '1.2 GB';
+      const androidReq = document.getElementById('f-androidReq').value.trim() || 'Android 9+';
+      const customCover = document.getElementById('f-coverUrl').value.trim();
+      const apkUrl = document.getElementById('f-apkUrl').value.trim();
+      const obbUrl = document.getElementById('f-obbUrl').value.trim();
+      const description = document.getElementById('f-desc').value.trim() || 'Community Android port with touch and controller support.';
+
+      const sections = [];
+      if (document.getElementById('sec-newly').checked) sections.push('newly_added');
+      if (document.getElementById('sec-featured').checked) sections.push('featured');
+      if (document.getElementById('sec-trending').checked) sections.push('trending');
+      if (sections.length === 0) sections.push('newly_added');
+
+      const coverUrl = customCover || createCustomCoverSVG(title, version, 'default');
+
+      if (editingGameId) {
+        const idx = games.findIndex(g => g.id === editingGameId);
+        if (idx !== -1) {
+          games[idx] = {
+            ...games[idx],
+            title,
+            version,
+            portType,
+            genre,
+            size,
+            androidReq,
+            coverUrl: customCover ? customCover : (games[idx].coverUrl.startsWith('data:') ? createCustomCoverSVG(title, version, 'default') : games[idx].coverUrl),
+            apkUrl,
+            obbUrl,
+            sections,
+            description
+          };
+        }
+        editingGameId = null;
+        showToast('Game port updated!');
+      } else {
+        const baseSlug = slugify(title);
+        const uniqueSlug = games.some(g => g.slug === baseSlug) ? `${baseSlug}-${Date.now().toString().slice(-4)}` : baseSlug;
+        games.unshift({
+          id: 'port-' + Date.now(),
+          slug: uniqueSlug,
+          title,
+          version,
+          portType,
+          sections,
+          coverUrl,
+          size,
+          androidReq,
+          developer: 'Community Port Team',
+          genre,
+          apkUrl,
+          obbUrl,
+          description,
+          features: [
+            'Optimized touchscreen controls + Bluetooth gamepad support',
+            'Smooth frame pacing on modern Android devices'
+          ],
+          changelog: `${version} — Published to ANDROID PORTS.`
+        });
+        showToast('New Android port published!');
+      }
+
+      saveGames(games);
+      renderAdminView();
+    }
+
+    function startEditGame(id) {
+      editingGameId = id;
+      renderAdminView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      editingGameId = null;
+      renderAdminView();
+    }
+
+    function deleteGame(id) {
+      const target = games.find(g => g.id === id);
+      if (!target) return;
+      openModal({
+        title: 'Delete Game Port?',
+        subtitle: target.title,
+        bodyHTML: `<p class="text-xs text-slateMuted">Are you sure you want to remove <strong class="text-white">${target.title}</strong> from your catalog?</p>`,
+        actionsHTML: `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-slateMuted hover:text-white">Cancel</button>
+          <button onclick="confirmDeleteGame('${id}')" class="px-4 py-2 rounded-xl bg-red-500 text-white font-bold text-xs hover:bg-red-600">Delete</button>
+        `
+      });
+    }
+
+    function confirmDeleteGame(id) {
+      games = games.filter(g => g.id !== id);
+      if (editingGameId === id) editingGameId = null;
+      saveGames(games);
+      closeModal();
+      renderAdminView();
+      showToast('Game port deleted.');
+    }
+
+    function exportCatalogCode() {
+      const jsonStr = JSON.stringify(games, null, 2);
+      openModal({
+        title: 'Export Games Catalog JSON',
+        subtitle: 'Copy and paste into DEFAULT_GAMES in index.html to save permanently',
+        bodyHTML: `
+          <textarea id="export-textarea" readonly rows="8" class="w-full bg-obsidian border border-borderDark rounded-xl p-3 font-mono text-xs text-neon outline-none">${jsonStr}</textarea>
+        `,
+        actionsHTML: `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-slateMuted hover:text-white">Close</button>
+          <button onclick="copyExportedJSON()" class="px-5 py-2 rounded-xl bg-neon text-[#09090B] font-bold text-xs hover:bg-neonBright transition-all">Copy Catalog JSON</button>
+        `
+      });
+    }
+
+    function resetCatalogDefaults() {
+      openModal({
+        title: 'Reset to Default Catalog?',
+        subtitle: 'Restores original sample games',
+        bodyHTML: `<p class="text-xs text-slateMuted">This will restore the default sample ports and clear custom local changes.</p>`,
+        actionsHTML: `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-slateMuted hover:text-white">Cancel</button>
+          <button onclick="confirmResetDefaults()" class="px-4 py-2 rounded-xl bg-neon text-black font-bold text-xs">Reset Now</button>
+        `
+      });
+    }
+
+    function confirmResetDefaults() {
+      games = [...DEFAULT_GAMES];
+      editingGameId = null;
+      saveGames(games);
+      closeModal();
+      renderAdminView();
+      showToast('Catalog reset to defaults.');
+    }
+
+    // =========================================================================
+    // 10. CLIENT-SIDE HASH ROUTER (Enables Separate Shareable Game Pages)
+    // =========================================================================
+    function renderRoute() {
+      // Also support ?admin=1 query parameter as a discreet entry point
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1' && !window.location.hash) {
+        window.location.hash = '#/admin';
+      }
+
+      const hash = window.location.hash || '#/';
+      updateNavHighlight(hash);
+
+      if (hash.startsWith('#/game/')) {
+        const slug = hash.replace('#/game/', '').trim();
+        renderGameDetailView(slug);
+      } else if (hash.startsWith('#/category/')) {
+        const cat = hash.replace('#/category/', '').trim();
+        renderCategoryView(cat);
+      } else if (hash === '#/community') {
+        renderCommunityView();
+      } else if (hash === '#/admin') {
+        renderAdminView();
+      } else {
+        renderHomeView();
+      }
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+      injectGlobalAdScript();
+      renderRoute();
+    });
+  </script>
+</body>
+</html>
